@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "材料研习册 · 工程材料基础",
+  "short_name": "材料研习册",
+  "description": "工程材料基础全八章讲义、课堂重点与历年真题",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#183f37",
+  "background_color": "#f6f7f2",
+  "icons": [
+    {"src": "./icons/materials-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/materials-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
