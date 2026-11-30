@@ -1,0 +1,5 @@
+*.apk
+signing-key.dpapi
+signing-cert.der
+__pycache__/
+qa-*

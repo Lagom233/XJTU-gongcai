@@ -2,7 +2,7 @@
 
 全八章复习手册，含 38 讲课堂重点、知识目录、教材习题、历年真题和作业错题。
 
-**[打开在线版](https://lagom233.github.io/XJTU-gongcai/)** · **[下载电脑版离线包](https://github.com/Lagom233/XJTU-gongcai/archive/refs/heads/main.zip)**
+**[打开在线版](https://lagom233.github.io/XJTU-gongcai/)** · **[下载安卓 APK](https://github.com/Lagom233/XJTU-gongcai/releases/download/v1.1.0/Materials-Review-1.1.0.apk)** · **[下载电脑版离线包](https://github.com/Lagom233/XJTU-gongcai/archive/refs/heads/main.zip)**
 
 ## 开始复习
 
@@ -13,7 +13,10 @@
 | 设备 | 在线和离线使用 |
 | --- | --- |
 | Windows、macOS、Linux | 用浏览器打开在线版。离线时下载 ZIP，完整解压后打开 `index.html`。 |
-| 安卓手机和平板 | 用 Chrome 打开在线版。浏览器菜单可将网站添加到主屏幕。 |
+| 安卓手机和平板 | 安装安卓 APK，可离线复习；右上角「更新」可从 GitHub 下载新内容。也可用 Chrome 打开在线版。 |
 | iPhone、iPad | 用 Safari 打开在线版，从分享菜单选择「添加到主屏幕」。 |
 
 在手机或平板上，先联网打开网页，再点页尾「下载离线资料」。等页面提示离线资料已就绪后，可以断网查看文字和全部配图。掌握进度保存在当前设备的浏览器中。
+
+
+安卓安装、内容更新范围与构建方法见 [安卓说明](android/README.md)。
