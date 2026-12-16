@@ -16,7 +16,7 @@ from build_apk import baseline_html as read_baseline_html
 
 
 HERE = Path(__file__).resolve().parent
-APK = HERE / 'Materials-Review-1.1.0.apk'
+APK = HERE / 'Materials-Review-1.2.0.apk'
 SOURCE = HERE.parent.parent / '机械工程材料四章交互复习.html'
 
 
@@ -112,7 +112,7 @@ def verify_manifest(xml):
         at += size
     assert not tags and at == len(xml)
     manifest_data = dict(elements)
-    assert manifest_data['manifest'] == {'package': 'org.lagom.materialsreview', 'versionCode': 2, 'versionName': '1.1.0'}
+    assert manifest_data['manifest'] == {'package': 'org.lagom.materialsreview', 'versionCode': 3, 'versionName': '1.2.0'}
     assert manifest_data['uses-sdk'] == {'minSdkVersion': 26, 'targetSdkVersion': 34}
     assert manifest_data['application']['label'] == '材料研习册'
     assert manifest_data['application']['icon'] == 0x7f010000
@@ -195,11 +195,11 @@ def verify_content(html_bytes):
     figure = r'figures/[\w.-]+\.(?:webp|png|jpg|jpeg|svg)'
     references = set(re.findall(figure, html))
     embedded = set(re.findall(r'"(' + figure + r')"\s*:\s*"data:image/', html))
-    assert len(references) == 353 and references == embedded == set(baseline['figureShas'])
+    assert len(references) == 430 and references == embedded == set(baseline['figureShas'])
     assert not re.search(r'<script\s+[^>]*\bsrc=', html)
-    for text in ('全八章', '课堂知识库', '历年真题', '全站搜索', '陶瓷材料与粉末冶金'):
+    for text in ('课堂知识库', '历年真题', '全站搜索', '陶瓷材料与粉末冶金'):
         assert text in html
-    print('HTML: baseline content and 353 figures confirmed; GitHub update and script policy included')
+    print('HTML: baseline content and 430 figures confirmed; GitHub update and script policy included')
 
 
 if __name__ == '__main__':

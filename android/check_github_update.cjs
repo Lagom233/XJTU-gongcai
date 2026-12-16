@@ -6,7 +6,7 @@ const { findRelease, equalContent, download, useSnapshot } = require('./github-u
 
 const repo = 'Lagom233/XJTU-gongcai';
 const site = require('node:fs').existsSync(resolve(__dirname, '../index.html')) ? '..' : '../materials-publish-current/github-pages';
-const figureRoot = site === '..' ? site : '../materials-site/dist';
+const figureRoot = site === '..' ? site : '../materials-github-sync';
 const sha = 'a'.repeat(40);
 const treeSha = 'b'.repeat(40);
 const page = readFileSync(resolve(__dirname, site, 'index.html'), 'utf8');
@@ -18,7 +18,7 @@ const object = (path, data) => ({
   sha: createHash('sha1').update(`blob ${data.length}\0`).update(data).digest('hex'),
 });
 const imageEntries = imageNames.map(path => object(path, readFileSync(resolve(__dirname, figureRoot, path))));
-assert.equal(imageEntries.length, 353);
+assert.equal(imageEntries.length, 430);
 const baseline = { indexSha: object('index.html', Buffer.from(page)).sha,
   figureShas: Object.fromEntries(imageEntries.map(entry => [entry.path, entry.sha])) };
 const pattern = /(<script type="application\/json" id="course">)([\s\S]*?)(<\/script>)/;

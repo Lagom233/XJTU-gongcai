@@ -1,8 +1,8 @@
 # 安卓安装包与内容更新
 
-[下载 Materials-Review-1.1.0.apk](https://github.com/Lagom233/XJTU-gongcai/releases/download/v1.1.0/Materials-Review-1.1.0.apk)
+[下载 Materials-Review-1.2.0.apk](https://github.com/Lagom233/XJTU-gongcai/releases/download/v1.2.0/Materials-Review-1.2.0.apk)
 
-安装后可离线查看全八章资料。已有 1.0.0 的用户可覆盖安装 1.1.0，无需先卸载。
+安装后可离线查看全八章资料。已有 1.0.0 的用户可覆盖安装 1.2.0，无需先卸载。
 
 ## 在应用内更新
 

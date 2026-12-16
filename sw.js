@@ -1,6 +1,6 @@
 const root = new URL(self.registration.scope);
 const prefix = `gongcai:${root.pathname}:`;
-const cacheName = prefix + 'edf279f344f26b00';
+const cacheName = prefix + '829467c8f9ec59f7';
 const home = new URL('index.html', root).href;
 const index = new URL('offline-assets.json', root).href;
 const core = [

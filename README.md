@@ -2,7 +2,7 @@
 
 全八章复习手册，含 38 讲课堂重点、知识目录、教材习题、历年真题和作业错题。
 
-**[打开在线版](https://lagom233.github.io/XJTU-gongcai/)** · **[下载安卓 APK](https://github.com/Lagom233/XJTU-gongcai/releases/download/v1.1.0/Materials-Review-1.1.0.apk)** · **[下载电脑版离线包](https://github.com/Lagom233/XJTU-gongcai/archive/refs/heads/main.zip)**
+**[打开在线版](https://lagom233.github.io/XJTU-gongcai/)** · **[下载安卓 APK](https://github.com/Lagom233/XJTU-gongcai/releases/download/v1.2.0/Materials-Review-1.2.0.apk)** · **[下载电脑版离线包](https://github.com/Lagom233/XJTU-gongcai/archive/refs/heads/main.zip)**
 
 ## 开始复习
 
