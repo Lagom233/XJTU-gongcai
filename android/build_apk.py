@@ -20,14 +20,14 @@ from dex import GITHUB_REPOSITORY, build_dex
 
 HERE = Path(__file__).resolve().parent
 WORK = HERE.parent
-SOURCE = WORK.parent / '机械工程材料四章交互复习.html'
+SOURCE = WORK.parent / '工程材料基础复习网页.html'
 SITE = WORK if (WORK / 'index.html').exists() else WORK / 'materials-publish-current/github-pages'
 ICON = SITE / 'icons/materials-192.png'
 GITHUB_PAGE = SITE / 'index.html'
 PACKAGE = 'org.lagom.materialsreview'
 LABEL = '材料研习册'
-VERSION = '1.2.0'
-VERSION_CODE = 3
+VERSION = '1.3.0'
+VERSION_CODE = 4
 ICON_PATH = 'res/drawable/icon.png'
 ICON_ID = 0x7f010000
 MIN_SDK = 26
@@ -244,8 +244,7 @@ def app_html():
     script_hashes = ' '.join("'sha256-" + base64.b64encode(sha256(text.encode()).digest()).decode() + "'" for text in scripts)
     policy = ('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
               f'img-src data:; script-src {script_hashes}; style-src \'unsafe-inline\'; '
-              f'connect-src https://api.github.com/repos/{GITHUB_REPOSITORY}/ '
-              f'https://raw.githubusercontent.com/{GITHUB_REPOSITORY}/; '
+              'connect-src https://lagom233.github.io/XJTU-gongcai/; '
               'base-uri \'none\'; form-action \'none\'">')
     return source.replace('<head>', '<head>' + policy, 1).encode('utf-8')
 

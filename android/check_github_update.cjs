@@ -28,8 +28,7 @@ const updatedPage = Buffer.from(page.replace(pattern, (_, start, data, end) => {
   return start + JSON.stringify(rows).replaceAll('</', '<\\/') + end;
 }));
 const updatedPicture = Buffer.concat([picture, Buffer.from('fixture')]);
-const endpoint = `https://api.github.com/repos/${repo}`;
-const raw = `https://raw.githubusercontent.com/${repo}/${sha}`;
+const pages = 'https://lagom233.github.io/XJTU-gongcai/';
 const requested = [];
 let corrupt = false;
 
@@ -50,13 +49,15 @@ global.FileReader = class {
 };
 global.fetch = async url => {
   requested.push(url);
-  if (url === `${endpoint}/commits/main`) return Response.json({ sha, commit: { tree: { sha: treeSha } } });
-  if (url === `${endpoint}/git/trees/${treeSha}?recursive=1`) return Response.json({
-    sha: treeSha, truncated: false,
-    tree: [object('index.html', updatedPage), ...imageEntries.map(entry => entry.path === figure ? object(figure, updatedPicture) : entry)],
+  const newIndex = object('index.html', updatedPage);
+  const newImages = imageEntries.map(entry => entry.path === figure ? object(figure, updatedPicture) : entry);
+  if (url === `${pages}app-update.json`) return Response.json({
+    indexSha: newIndex.sha, indexSize: newIndex.size,
+    figureShas: Object.fromEntries(newImages.map(entry => [entry.path, entry.sha])),
+    figureSizes: Object.fromEntries(newImages.map(entry => [entry.path, entry.size])),
   });
-  if (url === `${raw}/index.html`) return new Response(updatedPage);
-  if (url === `${raw}/${figure}`) return new Response(corrupt ? Buffer.alloc(updatedPicture.length) : updatedPicture);
+  if (url === `${pages}index.html?v=${newIndex.sha}`) return new Response(updatedPage);
+  if (url === `${pages}${figure}?v=${newIndex.sha}`) return new Response(corrupt ? Buffer.alloc(updatedPicture.length) : updatedPicture);
   throw new Error(`Unexpected request ${url}`);
 };
 
@@ -69,12 +70,12 @@ global.fetch = async url => {
   assert(result.blocks.course[0].title.endsWith('（测试新内容）'));
   assert.deepEqual(Object.keys(result.updatedFigures), [figure]);
   assert.deepEqual(progress, [[0, 1], [1, 1]]);
-  assert.equal(requested.filter(url => url.startsWith(`${raw}/figures/`)).length, 1);
+  assert.equal(requested.filter(url => url.startsWith(`${pages}figures/`)).length, 1);
   assert(equalContent(release, result));
   assert(useSnapshot(structuredClone(result), baseline));
   assert.equal(useSnapshot({ ...result, updatedFigures: {} }, baseline), null);
 
   corrupt = true;
   await assert.rejects(download(release, baseline, baseline, undefined, () => {}), /哈希校验失败/);
-  console.log('GitHub update fixture passed: current tree, six study datasets, changed-image-only download and hash failure rejection');
+  console.log('Pages update fixture passed: six study datasets, changed-image-only download and hash failure rejection');
 })().catch(error => { console.error(error); process.exitCode = 1; });

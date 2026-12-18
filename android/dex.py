@@ -30,8 +30,9 @@ URI = 'Landroid/net/Uri;'
 STRING = 'Ljava/lang/String;'
 OBJECT = 'Ljava/lang/Object;'
 STREAM = 'Ljava/io/InputStream;'
-HOST = 'appassets.androidplatform.net'
-ENTRY = 'https://' + HOST + '/index.html'
+HOST = 'lagom233.github.io'
+SITE_PREFIX = '/XJTU-gongcai/'
+ENTRY = 'https://' + HOST + SITE_PREFIX + 'index.html'
 GITHUB_REPOSITORY = 'Lagom233/XJTU-gongcai'
 
 
@@ -109,9 +110,9 @@ def app_classes(package):
                 call('virtual', STRING, 'equals', [2, 1], 'Z', OBJECT), ('result', 3),
                 ('if_zero', 3, 'github_api'),
                 call('virtual', URI, 'getPath', [0], STRING), ('object', 1),
-                ('string', 2, '/index.html'),
+                ('string', 2, SITE_PREFIX + 'index.html'),
                 call('virtual', STRING, 'equals', [2, 1], 'Z', OBJECT), ('result', 3),
-                ('if_zero', 3, 'empty'),
+                ('if_zero', 3, 'github_pages'),
                 ('get', 0, 6, asset_field), ('string', 1, 'index.html'),
                 ('const', 2, 2),
                 call('virtual', ASSETS, 'open', [0, 1, 2], STREAM, STRING, 'I'),
@@ -126,13 +127,16 @@ def app_classes(package):
                 ('goto', 'github_path'),
                 ('label', 'github_raw'), ('string', 2, 'raw.githubusercontent.com'),
                 call('virtual', STRING, 'equals', [2, 1], 'Z', OBJECT), ('result', 3),
-                ('if_zero', 3, 'empty'),
+                ('if_zero', 3, 'github_pages'),
                 ('string', 2, '/' + GITHUB_REPOSITORY + '/'),
                 ('label', 'github_path'),
                 call('virtual', URI, 'getPath', [0], STRING), ('object', 1),
                 ('if_zero', 1, 'empty'),
                 call('virtual', STRING, 'startsWith', [1, 2], 'Z', STRING), ('result', 3),
                 ('if_zero', 3, 'empty'), ('goto', 'builtin'),
+                ('label', 'github_pages'), ('string', 2, HOST),
+                call('virtual', STRING, 'equals', [2, 1], 'Z', OBJECT), ('result', 3),
+                ('if_zero', 3, 'empty'), ('string', 2, SITE_PREFIX), ('goto', 'github_path'),
                 ('label', 'other_scheme'), ('string', 2, 'http'),
                 call('virtual', STRING, 'equals', [2, 1], 'Z', OBJECT), ('result', 3),
                 ('if_zero', 3, 'builtin'),

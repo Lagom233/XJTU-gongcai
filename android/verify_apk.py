@@ -16,8 +16,8 @@ from build_apk import baseline_html as read_baseline_html
 
 
 HERE = Path(__file__).resolve().parent
-APK = HERE / 'Materials-Review-1.2.0.apk'
-SOURCE = HERE.parent.parent / '机械工程材料四章交互复习.html'
+APK = HERE / 'Materials-Review-1.3.0.apk'
+SOURCE = HERE.parent.parent / '工程材料基础复习网页.html'
 
 
 def uint(data, offset):
@@ -112,7 +112,7 @@ def verify_manifest(xml):
         at += size
     assert not tags and at == len(xml)
     manifest_data = dict(elements)
-    assert manifest_data['manifest'] == {'package': 'org.lagom.materialsreview', 'versionCode': 3, 'versionName': '1.2.0'}
+    assert manifest_data['manifest'] == {'package': 'org.lagom.materialsreview', 'versionCode': 4, 'versionName': '1.3.0'}
     assert manifest_data['uses-sdk'] == {'minSdkVersion': 26, 'targetSdkVersion': 34}
     assert manifest_data['application']['label'] == '材料研习册'
     assert manifest_data['application']['icon'] == 0x7f010000
@@ -144,7 +144,7 @@ def verify_dex(data):
         ('Lorg/lagom/materialsreview/LocalContent;', 'Landroid/webkit/WebViewClient;'),
         ('Lorg/lagom/materialsreview/MainActivity;', 'Landroid/app/Activity;'),
     ]
-    assert {'setDomStorageEnabled', 'shouldInterceptRequest', 'https://appassets.androidplatform.net/index.html'} <= set(strings)
+    assert {'setDomStorageEnabled', 'shouldInterceptRequest', 'https://lagom233.github.io/XJTU-gongcai/index.html'} <= set(strings)
     map_offset = uint(data, 52)
     items = [unpack_from('<HHII', data, map_offset + 4 + 12 * i) for i in range(uint(data, map_offset))]
     assert len({kind for kind, _, _, _ in items}) == len(items)
@@ -186,7 +186,7 @@ def verify_content(html_bytes):
     assert data == dict(re.findall(pattern, baseline_html))
     policy = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html).group(1)
     assert 'script-src' in policy and 'unsafe-inline' not in policy.split('script-src')[1].split(';')[0]
-    assert 'connect-src https://api.github.com/repos/Lagom233/XJTU-gongcai/ https://raw.githubusercontent.com/Lagom233/XJTU-gongcai/;' in policy
+    assert 'connect-src https://lagom233.github.io/XJTU-gongcai/;' in policy
     scripts = re.findall(r'<script>([\s\S]*?)</script>', html)
     assert len(scripts) == 3
     for payload in scripts:

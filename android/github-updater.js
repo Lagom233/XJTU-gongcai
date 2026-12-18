@@ -2,8 +2,7 @@
   'use strict';
 
   const repository = 'Lagom233/XJTU-gongcai';
-  const api = `https://api.github.com/repos/${repository}`;
-  const raw = `https://raw.githubusercontent.com/${repository}`;
+  const pages = 'https://lagom233.github.io/XJTU-gongcai/';
   const ids = ['course', 'terms', 'exam-bank', 'mistake-slides', 'kp-supplements', 'kb-data'];
   const imagePath = /^figures\/[a-z\d_.-]+\.(?:webp|png|jpe?g)$/i;
   const shaPattern = /^[a-f0-9]{40}$/;
@@ -51,7 +50,7 @@
   const json = async (url, limit, signal) => JSON.parse(decode.decode(await bytes(url, limit, signal)));
 
   async function githubFile(commit, entry, limit, signal) {
-    const content = await bytes(`${raw}/${commit}/${entry.path}`, limit, signal);
+    const content = await bytes(`${pages}${entry.path}?v=${commit}`, limit, signal);
     requireValue(content.length === entry.size, '更新文件长度校验失败');
     const prefix = new TextEncoder().encode(`blob ${content.length}\0`);
     const gitBlob = new Uint8Array(prefix.length + content.length);
@@ -64,17 +63,14 @@
   }
 
   async function findRelease(signal) {
-    const head = await json(`${api}/commits/main`, MiB, signal);
-    const commit = head.sha;
-    const treeSha = head.commit?.tree?.sha;
-    requireValue(shaPattern.test(commit) && shaPattern.test(treeSha));
-    const response = await json(`${api}/git/trees/${treeSha}?recursive=1`, 3 * MiB, signal);
-    requireValue(response.sha === treeSha && !response.truncated && Array.isArray(response.tree));
-    const files = response.tree.filter(entry => entry.type === 'blob' && /^100(?:644|755)$/.test(entry.mode));
-    const index = files.find(entry => entry.path === 'index.html');
-    const pictures = files.filter(entry => imagePath.test(entry.path));
+    const response = await json(`${pages}app-update.json`, MiB, signal);
+    const commit = response.indexSha;
+    const index = { path: 'index.html', sha: response.indexSha, size: response.indexSize };
+    const pictures = Object.entries(response.figureShas || {}).map(([path, sha]) => ({
+      path, sha, size: response.figureSizes?.[path],
+    }));
     const fits = (entry, cap) => shaPattern.test(entry?.sha) && Number.isSafeInteger(entry.size) && entry.size > 0 && entry.size <= cap;
-    requireValue(fits(index, 8 * MiB) && pictures.length > 0 && pictures.length <= 1000);
+    requireValue(shaPattern.test(commit) && fits(index, 8 * MiB) && pictures.length > 0 && pictures.length <= 1000);
     requireValue(pictures.every(entry => fits(entry, 6 * MiB)) && pictures.reduce((n, entry) => n + entry.size, 0) <= 65 * MiB);
     return { commit, index, pictures };
   }
@@ -226,7 +222,7 @@
     let busy = false;
     let ready = false;
 
-    async function check(apply) {
+    async function check(apply, automatic = false) {
       if (busy) return;
       busy = true;
       action.disabled = true;
@@ -252,6 +248,7 @@
           action.textContent = '应用更新';
           status.textContent = '更新已保存，可立即应用，也会在下次打开时生效';
           button.textContent = '可更新';
+          if (automatic) location.reload();
         }
       } catch (error) {
         if (apply || panel.open) status.textContent = `${report(error)}。当前内容仍可离线使用。`;
@@ -271,8 +268,15 @@
     let lastCheck = 0;
     try { lastCheck = Number(localStorage.getItem('materials.lastGitHubCheck')) || 0; } catch {}
     if (navigator.onLine !== false && Date.now() - lastCheck > 6 * 60 * 60 * 1000) {
-      setTimeout(() => void check(false), 1200);
+      setTimeout(() => void check(true, true), 1200);
     }
+    document.addEventListener('visibilitychange', () => {
+      let checked = 0;
+      try { checked = Number(localStorage.getItem('materials.lastGitHubCheck')) || 0; } catch {}
+      if (!document.hidden && navigator.onLine !== false && Date.now() - checked > 6 * 60 * 60 * 1000) {
+        void check(true, true);
+      }
+    });
   }
 
   if (typeof module === 'object' && module.exports) {
