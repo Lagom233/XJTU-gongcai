@@ -3,7 +3,7 @@
 
   const repository = 'Lagom233/XJTU-gongcai';
   const pages = 'https://lagom233.github.io/XJTU-gongcai/';
-  const ids = ['course', 'terms', 'exam-bank', 'mistake-slides', 'kp-supplements', 'kb-data'];
+  const ids = ['course', 'terms', 'exam-bank', 'mistake-slides', 'kp-supplements', 'kb-data', 'exam-papers'];
   const imagePath = /^figures\/[a-z\d_.-]+\.(?:webp|png|jpe?g)$/i;
   const shaPattern = /^[a-f0-9]{40}$/;
   const MiB = 1024 * 1024;

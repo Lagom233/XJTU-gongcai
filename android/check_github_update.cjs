@@ -18,7 +18,7 @@ const object = (path, data) => ({
   sha: createHash('sha1').update(`blob ${data.length}\0`).update(data).digest('hex'),
 });
 const imageEntries = imageNames.map(path => object(path, readFileSync(resolve(__dirname, figureRoot, path))));
-assert.equal(imageEntries.length, 430);
+assert.equal(imageEntries.length, 482);
 const baseline = { indexSha: object('index.html', Buffer.from(page)).sha,
   figureShas: Object.fromEntries(imageEntries.map(entry => [entry.path, entry.sha])) };
 const pattern = /(<script type="application\/json" id="course">)([\s\S]*?)(<\/script>)/;
